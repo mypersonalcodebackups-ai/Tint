@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "User profile preferences stored in Firestore",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user" },
+        "displayName": { "type": "string", "description": "Creator display name" },
+        "avatarIndex": { "type": "integer", "description": "Avatar color gradient index (0-5)" },
+        "bio": { "type": "string", "description": "Optional creator bio" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "avatarIndex", "createdAt", "updatedAt"]
+    },
+    "PublicCreation": {
+      "title": "PublicCreation",
+      "description": "Publicly visible theme, wallpaper, or font published via Creator Studio",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "Firebase Auth UID of the creator" },
+        "creatorName": { "type": "string", "description": "Public creator name" },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Public visibility flag" },
+        "itemType": { "type": "string", "enum": ["THEME", "WALLPAPER", "FONT"], "description": "Creation category" },
+        "name": { "type": "string", "description": "Title of the theme, wallpaper, or font" },
+        "description": { "type": "string", "description": "Short description" },
+        "colorCategory": { "type": "string", "enum": ["RED", "BLUE", "GREEN", "PURPLE", "PINK", "BLACK_DARK", "PASTEL"] },
+        "styleCategory": { "type": "string", "enum": ["MINIMAL", "CUTE", "AESTHETIC", "NEON", "NATURE", "ANIME", "GAMING"] },
+        "artPreset": { "type": "string", "description": "WallpaperArtPreset enum name" },
+        "accentColorHex": { "type": "integer", "description": "ARGB color integer for accent" },
+        "bgColorHex": { "type": "integer", "description": "ARGB color integer for background" },
+        "darkPalette": { "type": "boolean", "description": "Whether the theme palette is dark" },
+        "iconRadiusDp": { "type": "integer", "description": "Icon corner radius in dp" },
+        "fontLanguage": { "type": "string", "enum": ["ENGLISH", "BANGLA", "HINDI", "ARABIC", "URDU"] },
+        "fontResKey": { "type": "string", "description": "Bundled font resource key" },
+        "fontSampleText": { "type": "string", "description": "Custom sample text for font creation" },
+        "imageBase64": { "type": "string", "description": "Optional compressed JPEG Base64 string from Photo Picker" },
+        "downloadsCount": { "type": "integer", "description": "Total downloads counter" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "creatorId",
+        "creatorName",
+        "visibility",
+        "itemType",
+        "name",
+        "description",
+        "colorCategory",
+        "styleCategory",
+        "artPreset",
+        "accentColorHex",
+        "bgColorHex",
+        "darkPalette",
+        "iconRadiusDp",
+        "fontLanguage",
+        "fontResKey",
+        "fontSampleText",
+        "downloadsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Per-user profile document scoped to owner UID"
+    },
+    "/public_creations/{creationId}": {
+      "schema": { "$ref": "#/entities/PublicCreation" },
+      "description": "Public community themes, wallpapers, and fonts published from Creator Studio"
+    }
+  }
+}

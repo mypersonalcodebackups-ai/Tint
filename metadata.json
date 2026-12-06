@@ -1,0 +1,6 @@
+{
+  "name": "Tint",
+  "description": "A clean, modern store for phone themes, fonts, and wallpapers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
